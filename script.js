@@ -1,5 +1,5 @@
 ﻿const filterButtons = document.querySelectorAll(".work-filters .filter-button");
-const projectItems = document.querySelectorAll(".case-study[data-category]");
+const projectItems = document.querySelectorAll(".featured-list [data-category]");
 
 filterButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -13,7 +13,9 @@ filterButtons.forEach((button) => {
 
     projectItems.forEach((item) => {
       const categories = item.dataset.category.split(/\s+/);
-      const shouldShow = selectedFilter === "all" || categories.includes(selectedFilter);
+      const shouldShow = selectedFilter === "all"
+        ? !categories.includes("excel")
+        : categories.includes(selectedFilter);
       item.classList.toggle("is-filtered-out", !shouldShow);
     });
   });
